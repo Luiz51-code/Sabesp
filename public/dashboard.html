@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare - Painel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h2>🐾 VetCare</h2>
+        <div>
+            <span id="userName" style="margin-right: 1rem;"></span>
+            <button onclick="logout()" class="btn-danger">Sair</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="mostrarAba('tutores', this)">Tutores</button>
+            <button class="tab-btn" onclick="mostrarAba('pets', this)">Pets</button>
+            <button class="tab-btn" onclick="mostrarAba('agendamentos', this)">Agendamentos</button>
+        </div>
+
+        <section id="aba-tutores">
+            <div class="card">
+                <h3>Novo Tutor (CPF protegido com AES-256)</h3><br>
+                <form id="formTutor" class="grid-form">
+                    <div><label>Nome</label><input type="text" id="tutorNome" required></div>
+                    <div><label>CPF</label><input type="text" id="tutorCpf" placeholder="000.000.000-00" required></div>
+                    <div><label>Telefone</label><input type="text" id="tutorTel" required></div>
+                    <button type="submit">Cadastrar</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Tutores Cadastrados</h3>
+                <table>
+                    <thead><tr><th>ID</th><th>Nome</th><th>CPF</th><th>Telefone</th></tr></thead>
+                    <tbody id="listaTutores"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="aba-pets" class="hidden">
+            <div class="card">
+                <h3>Novo Pet</h3><br>
+                <form id="formPet" class="grid-form">
+                    <div><label>Nome do Pet</label><input type="text" id="petNome" required></div>
+                    <div><label>Espécie</label><input type="text" id="petEspecie" placeholder="Ex: Cachorro" required></div>
+                    <div><label>Raça</label><input type="text" id="petRaca" required></div>
+                    <div><label>ID do Tutor</label><input type="number" id="petTutorId" required></div>
+                    <button type="submit">Cadastrar</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Pets Cadastrados</h3>
+                <table>
+                    <thead><tr><th>ID</th><th>Nome</th><th>Espécie</th><th>Raça</th><th>Tutor ID</th></tr></thead>
+                    <tbody id="listaPets"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="aba-agendamentos" class="hidden">
+            <div class="card">
+                <h3>Novo Agendamento</h3><br>
+                <form id="formAgendamento" class="grid-form">
+                    <div><label>Data e Hora</label><input type="datetime-local" id="agData" required></div>
+                    <div><label>Motivo</label><input type="text" id="agMotivo" required></div>
+                    <div><label>ID do Pet</label><input type="number" id="agPetId" required></div>
+                    <button type="submit">Agendar</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Agenda</h3>
+                <table>
+                    <thead><tr><th>ID</th><th>Data/Hora</th><th>Motivo</th><th>Pet ID</th></tr></thead>
+                    <tbody id="listaAgendamentos"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
